@@ -7,6 +7,7 @@ import { MobileMenu } from "@/components/corporate/mobile-menu";
 
 const slides = [
   {
+    kind: "photo",
     eyebrow: "Technology for energy",
     title: "Technology built for the energy sector.",
     description:
@@ -16,6 +17,16 @@ const slides = [
     position: "center",
   },
   {
+    kind: "products",
+    eyebrow: "The Chopute ecosystem",
+    title: "One ecosystem. Multiple ways to move industry forward.",
+    description:
+      "A growing collection of digital platforms and specialist tools built across the Chopute ecosystem.",
+    image: "",
+    position: "center",
+  },
+  {
+    kind: "photo",
     eyebrow: "Engineering meets intelligence",
     title: "Turning complex energy challenges into practical solutions.",
     description:
@@ -25,6 +36,7 @@ const slides = [
     position: "center",
   },
   {
+    kind: "photo",
     eyebrow: "Built for what comes next",
     title: "Better decisions. Smarter operations. Stronger capabilities.",
     description:
@@ -122,8 +134,8 @@ const principles = [
 
 const products = [
   {
-    number: "01",
     category: "Simulation and model evaluation",
+    number: "01",
     title: "MISAN",
     description:
       "A software simulation and model evaluation platform supporting technical analysis and computational workflows.",
@@ -132,8 +144,8 @@ const products = [
     external: true,
   },
   {
-    number: "02",
     category: "Browser-based engineering simulator",
+    number: "02",
     title: "Helium Porosimeter Simulator",
     description:
       "Explore a browser-based helium porosimeter simulation and see how a porosity test can be carried out digitally.",
@@ -142,14 +154,37 @@ const products = [
     external: true,
   },
   {
-    number: "03",
     category: "Learning management software",
+    number: "03",
     title: "DM Sheffield",
     description:
       "A learning management software platform supporting the delivery and management of digital learning experiences.",
     href: "https://dm-sheffield-iw88.vercel.app/",
     link: "Visit DM Sheffield",
     external: true,
+  },
+];
+
+const heroShowcaseProducts = [
+  {
+    category: "Simulation and model evaluation",
+    title: "MISAN",
+    logo: "/brand/products/misan.png",
+  },
+  {
+    category: "Process safety and P&ID training",
+    title: "DM Sheffield",
+    logo: "/brand/products/dm-sheffield.png",
+  },
+  {
+    category: "AI opportunity intelligence",
+    title: "Keren",
+    logo: "/brand/products/keren.png",
+  },
+  {
+    category: "Business lead generation",
+    title: "Chopute Leads",
+    logo: "/brand/products/chopute-leads.png",
   },
 ];
 
@@ -287,7 +322,7 @@ export function CorporateHomePage() {
                 activeSlide === index ? "opacity-100" : "opacity-0"
               }`}
               style={{
-                backgroundImage: `url("${item.image}")`,
+                backgroundImage: item.image ? `url("${item.image}")` : "none",
                 backgroundPosition: item.position,
               }}
             />
@@ -297,7 +332,67 @@ export function CorporateHomePage() {
           <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#101719]/70 via-transparent to-black/10" />
 
           <div className="mx-auto flex min-h-[650px] max-w-[1400px] flex-col justify-center px-5 py-24 sm:px-8 lg:min-h-[730px]">
-            <div className="max-w-4xl">
+            {slide.kind === "products" ? (
+              <div className="grid w-full items-center gap-8 lg:grid-cols-[0.82fr_1.18fr]">
+                <div className="relative z-10 max-w-xl">
+                  <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-[#f4771f]">
+                    <span className="h-px w-10 bg-[#f4771f]" />
+                    {slide.eyebrow}
+                  </p>
+                  <h1 className="mt-7 text-4xl font-semibold leading-[1.08] tracking-[-0.05em] sm:text-5xl lg:text-[58px]">
+                    {slide.title}
+                  </h1>
+                  <p className="mt-6 max-w-lg text-base leading-8 text-white/75 sm:text-lg">
+                    {slide.description}
+                  </p>
+                  <p className="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-white/50">
+                    Four platforms. One ecosystem.
+                  </p>
+                </div>
+
+                <div className="hero-folder-scene" aria-hidden="true">
+                  <div className="hero-folder-glow" />
+                  <div className="hero-folder-shadow" />
+
+                  {heroShowcaseProducts.map((product, index) => (
+                    <div
+                      key={product.title}
+                      className={`hero-product-card hero-product-card-${index + 1}`}
+                    >
+                      <div className="hero-product-logo-wrap">
+                        <Image
+                          src={product.logo}
+                          alt={`${product.title} logo`}
+                          width={64}
+                          height={64}
+                          className="hero-product-logo"
+                        />
+                      </div>
+                      <div className="hero-product-copy">
+
+                        <span className="hero-product-title">{product.title}</span>
+                        <span className="hero-product-category">{product.category}</span>
+                      </div>
+                    </div>
+                  ))}
+
+                  <div className="hero-folder">
+                    <div className="hero-folder-back">
+                      <span>CHOPUTE</span>
+                    </div>
+                    <div className="hero-folder-pocket">
+                      <span>OUR DIGITAL ECOSYSTEM</span>
+                    </div>
+                    <div className="hero-folder-front">
+                      <span className="hero-folder-mark">C.</span>
+                      <span>CHOPUTE</span>
+                      <span className="hero-folder-front-caption">TECHNOLOGY · ENGINEERING · INNOVATION</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="max-w-4xl">
               <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-[#ff9a51]">
                 <span className="h-px w-10 bg-[#f4771f]" />
                 {slide.eyebrow}
@@ -328,7 +423,8 @@ export function CorporateHomePage() {
                   Discover Chopute
                 </a>
               </div>
-            </div>
+              </div>
+            )}
 
             <div className="mt-16 flex items-center gap-3">
               {slides.map((item, index) => (
