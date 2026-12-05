@@ -117,8 +117,24 @@ export function CorporateSiteShell({
             </a>
           </div>
         </div>
-        <div className="border-t border-[#eeeeee] px-5 py-5 text-center text-xs text-[#696969]">
-          © {new Date().getFullYear()} Chopute Labs. All rights reserved.
+        <div className="border-t border-[#eeeeee] px-5 py-5">
+          <div className="mx-auto flex max-w-6xl flex-col-reverse items-center justify-between gap-5 sm:flex-row">
+            <div className="text-center text-xs text-[#696969] sm:text-left">
+              © {new Date().getFullYear()} Chopute Labs. All rights reserved.
+            </div>
+            <div className="flex items-center gap-3 sm:ml-auto">
+              <Image
+                src="/brand/ndpc-compliance.png"
+                alt="Data protection compliance badge"
+                width={72}
+                height={90}
+                className="h-auto w-[64px] shrink-0 object-contain sm:w-[72px]"
+              />
+              <p className="w-[190px] text-left text-xs leading-5 text-[#696969]">
+                We are compliant with the Nigeria Data Protection Regulation (NDPR).
+              </p>
+            </div>
+          </div>
         </div>
       </footer>
     </div>

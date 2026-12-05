@@ -851,8 +851,24 @@ export function CorporateHomePage() {
           </div>
         </div>
 
-        <div className="border-t border-white/10 px-5 py-6 text-center text-xs text-white/45">
-          © {new Date().getFullYear()} Chopute. All rights reserved.
+        <div className="border-t border-white/10 px-5 py-6">
+          <div className="mx-auto flex max-w-6xl flex-col-reverse items-center justify-between gap-5 sm:flex-row">
+            <div className="text-center text-xs text-white/45 sm:text-left">
+              © {new Date().getFullYear()} Chopute. All rights reserved.
+            </div>
+            <div className="flex items-center gap-3 sm:ml-auto">
+              <Image
+                src="/brand/ndpc-compliance.png"
+                alt="Data protection compliance badge"
+                width={72}
+                height={90}
+                className="h-auto w-[64px] shrink-0 object-contain sm:w-[72px]"
+              />
+              <p className="w-[190px] text-left text-xs leading-5 text-white/70">
+                We are compliant with the Nigeria Data Protection Regulation (NDPR).
+              </p>
+            </div>
+          </div>
         </div>
       </footer>
     </div>
