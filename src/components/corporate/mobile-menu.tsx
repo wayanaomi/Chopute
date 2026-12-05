@@ -6,12 +6,12 @@ import { useState } from "react";
 
 const links = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
+  { label: "About Us", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "Blog", href: "/blog" },
-  { label: "Products", href: "/#products" },
-  { label: "Tours", href: "/tours" },
-  { label: "Contact", href: "/contact" },
+  { label: "Products", href: "/products" },
+  { label: "Who We Serve", href: "/industries" },
+  { label: "Blog / Insights", href: "/blog" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 export function MobileMenu() {
@@ -55,7 +55,7 @@ export function MobileMenu() {
       {open && (
         <div
           id="mobile-navigation"
-          className="absolute right-0 top-[calc(100%+10px)] z-50 max-h-[calc(100dvh-100px)] w-[min(88vw,360px)] overflow-y-auto rounded-2xl border border-[#eeeeee] bg-white p-4 shadow-xl"
+          className="absolute right-0 top-[calc(100%+10px)] z-50 max-h-[calc(100dvh-100px)] w-[min(calc(100vw-2rem),360px)] overflow-y-auto rounded-2xl border border-[#eeeeee] bg-white p-4 shadow-xl"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col">
             {links.map((link) => (
@@ -71,7 +71,7 @@ export function MobileMenu() {
           </nav>
 
           <Link
-            href="/#contact"
+            href="/contact"
             onClick={() => setOpen(false)}
             className="mt-3 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#ff6b00] px-5 text-sm font-semibold text-white transition hover:bg-[#e85f00]"
           >

@@ -144,12 +144,12 @@ const products = [
   {
     number: "03",
     category: "Learning management software",
-    title: "Academic Sheffield",
+    title: "DM Sheffield",
     description:
       "A learning management software platform supporting the delivery and management of digital learning experiences.",
-    href: null,
-    link: null,
-    external: false,
+    href: "https://dm-sheffield-iw88.vercel.app/",
+    link: "Visit DM Sheffield",
+    external: true,
   },
 ];
 
@@ -162,6 +162,26 @@ const ecosystem = [
   "Research and Academia",
   "Government",
   "Technology Ventures",
+];
+
+const serviceImages = [
+  "https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=1100&q=85",
+  "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1100&q=85",
+  "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1100&q=85",
+  "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1100&q=85",
+];
+
+const industryLogos = [
+  { name: "NNPC Limited", domain: "nnpcgroup.com" },
+  { name: "Seplat Energy", domain: "seplatenergy.com" },
+  { name: "Nigeria LNG", domain: "nigerialng.com" },
+  { name: "Oando", domain: "oandoplc.com" },
+  { name: "First E&P", domain: "first-ep.com" },
+  { name: "Shell", domain: "shell.com" },
+  { name: "Chevron", domain: "chevron.com" },
+  { name: "ExxonMobil", domain: "exxonmobil.com" },
+  { name: "TotalEnergies", domain: "totalenergies.com" },
+  { name: "Halliburton", domain: "halliburton.com" },
 ];
 
 export function CorporateHomePage() {
@@ -211,15 +231,15 @@ export function CorporateHomePage() {
   return (
     <div className="min-h-screen bg-white text-[#202020]">
       <header className="sticky top-0 z-50 border-b border-black/5 bg-white/95 backdrop-blur-xl">
-        <div className="mx-auto flex h-[78px] max-w-[1400px] items-center justify-between px-5 sm:px-8">
+        <div className="mx-auto flex h-[88px] max-w-[1400px] items-center justify-between px-5 sm:px-8">
           <Link href="/" aria-label="Chopute homepage" className="shrink-0">
             <Image
-              src="/brand/chopute-logo.png"
+              src="/brand/chopute-logo-cropped.png"
               alt="Chopute"
               width={260}
               height={85}
               priority
-              className="h-14 w-auto object-contain"
+              className="h-12 w-auto object-contain sm:h-16"
             />
           </Link>
 
@@ -245,13 +265,13 @@ export function CorporateHomePage() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <MobileMenu />
             <a
               href="#contact"
-              className="inline-flex h-11 items-center justify-center rounded-full bg-[#f4771f] px-5 text-sm font-semibold text-white transition hover:bg-[#df6412]"
+              className="hidden h-11 items-center justify-center rounded-full bg-[#f4771f] px-5 text-sm font-semibold text-white transition hover:bg-[#df6412] sm:inline-flex"
             >
               Contact us <span className="ml-2">↗</span>
             </a>
+            <MobileMenu />
           </div>
         </div>
       </header>
@@ -372,7 +392,94 @@ export function CorporateHomePage() {
           </div>
         </section>
 
-        {/* SERVICES */}
+
+{/* WHO WE SERVE */}
+        <section id="who-we-serve" className="bg-white">
+          <div className="mx-auto max-w-[1300px] px-5 py-24 sm:px-8 lg:py-28">
+            <div className="mx-auto max-w-3xl text-center">
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#e96913]">
+                Who we serve
+              </p>
+              <h2 className="mt-5 text-4xl font-semibold tracking-[-0.045em] sm:text-5xl">
+                Built for the organisations that power economies.
+              </h2>
+              <p className="mt-5 text-base leading-8 text-[#65696a]">
+                Our products and services are tailored to the needs of
+                organisations and people working across different industries.
+              </p>
+            </div>
+
+            <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {audiences.map((audience) => (
+                <article
+                  key={audience.number}
+                  className="group min-h-[245px] border border-[#e8e7e3] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-[#f4771f] hover:shadow-lg hover:shadow-black/[0.04] sm:p-8"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold tracking-[0.18em] text-[#e96913]">
+                      {audience.number}
+                    </span>
+                    <span className="text-xl text-[#c3c3bf] transition group-hover:translate-x-1 group-hover:text-[#f4771f]">
+                      ↗
+                    </span>
+                  </div>
+                  <h3 className="mt-8 text-xl font-semibold leading-snug">
+                    {audience.title}
+                  </h3>
+                  <p className="mt-4 text-sm leading-7 text-[#666b6c]">
+                    {audience.description}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+
+        {/* INDUSTRY LEADERS MARQUEE */}
+        <section
+          aria-label="Industry leaders across the energy ecosystem"
+          className="overflow-hidden border-y border-[#e9e8e5] bg-[#f7f6f3] py-16 sm:py-20"
+        >
+          <div className="mx-auto max-w-[1300px] px-5 sm:px-8">
+            <div className="mx-auto max-w-3xl text-center">
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#e96913]">
+                The industry landscape
+              </p>
+              <h2 className="mt-4 text-3xl font-semibold tracking-[-0.04em] text-[#202020] sm:text-4xl">
+                Industry Leaders Across the Energy Ecosystem
+              </h2>
+            </div>
+          </div>
+
+          <div className="relative mt-12 overflow-hidden">
+            <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#f7f6f3] to-transparent sm:w-28" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#f7f6f3] to-transparent sm:w-28" />
+
+            <div className="flex w-max animate-[marquee_42s_linear_infinite] items-center hover:[animation-play-state:paused] motion-reduce:animate-none">
+              {[...industryLogos, ...industryLogos].map((logo, index) => (
+                <div
+                  key={`${logo.name}-${index}`}
+                  className="mx-5 flex h-20 w-auto min-w-40 shrink-0 items-center justify-center gap-3 px-3 sm:mx-8 sm:min-w-44"
+                >
+                  <Image
+                    src={`https://www.google.com/s2/favicons?domain=${logo.domain}&sz=128`}
+                    alt={`${logo.name} logo`}
+                    width={64}
+                    height={64}
+                    unoptimized
+                    className="h-10 w-10 shrink-0 object-contain"
+                  />
+                  <span className="ml-3 text-sm font-semibold text-[#343a3b]">
+                    {logo.name}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+        </section>
+{/* SERVICES */}
         <section id="services" className="bg-[#f6f6f4]">
           <div className="mx-auto max-w-[1300px] px-5 py-24 sm:px-8 lg:py-28">
             <div className="max-w-3xl">
@@ -392,35 +499,75 @@ export function CorporateHomePage() {
               {services.map((service) => (
                 <article
                   key={service.number}
-                  className="group flex min-h-[270px] flex-col border border-[#e5e4e1] bg-white p-8 transition duration-300 hover:-translate-y-1 hover:border-[#f4771f] sm:p-10"
+                  className="group overflow-hidden border border-[#e5e4e1] bg-white transition duration-300 hover:-translate-y-1 hover:border-[#f4771f]"
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-semibold text-[#e96913]">
+                  <div className="relative h-56 overflow-hidden bg-[#20282b]">
+                    <Image
+                      src={serviceImages[Number(service.number) - 1]}
+                      alt={`${service.title} at work`}
+                      fill
+                      unoptimized
+                      sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 25vw"
+                      className="object-cover transition duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
+                    <span className="absolute bottom-5 left-6 text-sm font-bold text-white">
                       {service.number}
                     </span>
-                    <span className="text-2xl text-[#b6b6b2] transition group-hover:translate-x-1 group-hover:text-[#f4771f]">
-                      ↗
-                    </span>
                   </div>
-                  <h3 className="mt-9 text-2xl font-semibold tracking-tight">
-                    {service.title}
-                  </h3>
-                  <p className="mt-4 max-w-xl text-sm leading-7 text-[#666b6c]">
-                    {service.description}
-                  </p>
-                  <a
-                    href="/services"
-                    className="mt-auto inline-flex pt-7 text-sm font-bold text-[#e96913]"
-                  >
-                    {service.detail} <span className="ml-2">→</span>
-                  </a>
+                  <div className="flex min-h-[245px] flex-col p-7 sm:p-8">
+                    <h3 className="text-2xl font-semibold tracking-tight">
+                      {service.title}
+                    </h3>
+                    <p className="mt-4 flex-1 text-sm leading-7 text-[#666b6c]">
+                      {service.description}
+                    </p>
+                    <Link
+                      href="/services"
+                      className="mt-7 inline-flex items-center text-sm font-bold text-[#e96913]"
+                    >
+                      {service.detail} <span className="ml-2">→</span>
+                    </Link>
+                  </div>
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        {/* PRODUCTS */}
+        {/* FEATURED INDUSTRIAL BANNER */}
+        <section className="relative isolate min-h-[430px] overflow-hidden bg-[#172023]">
+          <Image
+            src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=2200&q=85"
+            alt="Energy infrastructure"
+            fill
+            unoptimized
+            sizes="100vw"
+            className="absolute inset-0 -z-20 object-cover"
+          />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#101719]/95 via-[#101719]/70 to-[#101719]/20" />
+          <div className="mx-auto flex min-h-[430px] max-w-[1300px] items-center px-5 py-20 sm:px-8">
+            <div className="max-w-3xl text-white">
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#ff9a51]">
+                Built around real industry needs
+              </p>
+              <h2 className="mt-6 text-4xl font-semibold leading-tight tracking-[-0.045em] sm:text-6xl">
+                Engineering insight. Digital capability. Practical impact.
+              </h2>
+              <p className="mt-6 max-w-2xl text-base leading-8 text-white/75">
+                We bring technology and industry understanding together to
+                support better decisions, stronger operations and new possibilities.
+              </p>
+              <Link
+                href="/contact"
+                className="mt-8 inline-flex h-12 items-center rounded-full bg-[#f4771f] px-7 text-sm font-bold text-white transition hover:bg-[#df6412]"
+              >
+                Work with Chopute <span className="ml-3">↗</span>
+              </Link>
+            </div>
+          </div>
+        </section>
+{/* PRODUCTS */}
         <section id="products" className="bg-[#171c1e] text-white">
           <div className="mx-auto max-w-[1300px] px-5 py-24 sm:px-8 lg:py-28">
             <div className="max-w-3xl">
@@ -467,69 +614,8 @@ export function CorporateHomePage() {
           </div>
         </section>
 
-        {/* WHO WE SERVE */}
-        <section id="who-we-serve" className="bg-white">
-          <div className="mx-auto max-w-[1300px] px-5 py-24 sm:px-8 lg:py-28">
-            <div className="max-w-3xl">
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#e96913]">
-                Who we serve
-              </p>
-              <h2 className="mt-5 text-4xl font-semibold tracking-[-0.045em] sm:text-5xl">
-                Built for the organisations that power economies.
-              </h2>
-              <p className="mt-5 text-base leading-8 text-[#65696a]">
-                Our products and services are tailored to the needs of
-                organisations and people working across different industries.
-              </p>
-            </div>
 
-            <div className="mt-14 grid gap-x-12 md:grid-cols-2 lg:grid-cols-3">
-              {audiences.map((audience) => (
-                <article
-                  key={audience.number}
-                  className="border-t border-[#dededb] py-8"
-                >
-                  <span className="text-xs font-bold tracking-widest text-[#e96913]">
-                    {audience.number}
-                  </span>
-                  <h3 className="mt-5 text-xl font-semibold">
-                    {audience.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-7 text-[#666b6c]">
-                    {audience.description}
-                  </p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* INDUSTRY ECOSYSTEM */}
-        <section className="overflow-hidden border-y border-[#e9e8e5] bg-[#f7f6f3] py-16">
-          <div className="mx-auto max-w-[1300px] px-5 sm:px-8">
-            <p className="text-center text-xs font-bold uppercase tracking-[0.22em] text-[#777b7b]">
-              Across the energy ecosystem
-            </p>
-            <div className="relative mt-10 overflow-hidden">
-              <div className="flex w-max animate-[marquee_32s_linear_infinite] items-center gap-5 hover:[animation-play-state:paused]">
-                {[...ecosystem, ...ecosystem].map((item, index) => (
-                  <span
-                    key={`${item}-${index}`}
-                    className="inline-flex items-center gap-5 whitespace-nowrap border border-[#deddd9] bg-white px-7 py-4 text-sm font-semibold text-[#454a4b]"
-                  >
-                    {item}
-                    <span className="h-2 w-2 rounded-full bg-[#f4771f]" />
-                  </span>
-                ))}
-              </div>
-            </div>
-            <p className="mt-6 text-center text-xs text-[#858887]">
-              Working across industries, disciplines and technical communities.
-            </p>
-          </div>
-        </section>
-
-        {/* WHY CHOPUTE */}
+{/* WHY CHOPUTE */}
         <section className="bg-white">
           <div className="mx-auto max-w-[1300px] px-5 py-24 sm:px-8 lg:py-28">
             <div className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
@@ -570,7 +656,8 @@ export function CorporateHomePage() {
           </div>
         </section>
 
-        {/* CONTACT */}
+
+{/* CONTACT */}
         <section id="contact" className="bg-[#f4771f] text-white">
           <div className="mx-auto flex max-w-[1300px] flex-col gap-10 px-5 py-20 sm:px-8 lg:flex-row lg:items-end lg:justify-between lg:py-24">
             <div className="max-w-3xl">
@@ -605,13 +692,14 @@ export function CorporateHomePage() {
         </section>
       </main>
 
-      {/* FOOTER */}
+
+{/* FOOTER */}
       <footer className="bg-[#151a1c] text-white">
         <div className="mx-auto grid max-w-[1300px] gap-12 px-5 py-16 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_0.8fr_1fr]">
           <div>
             <Link href="/" aria-label="Chopute homepage" className="inline-block">
               <Image
-                src="/brand/chopute-logo.png"
+                src="/brand/chopute-logo-cropped.png"
                 alt="Chopute"
                 width={240}
                 height={78}
@@ -640,7 +728,7 @@ export function CorporateHomePage() {
             <div className="mt-6 flex flex-col gap-4 text-sm text-white/60">
               <a href="https://misan-production.up.railway.app" target="_blank" rel="noopener noreferrer" className="hover:text-[#ff9a51]">MISAN ↗</a>
               <a href="https://youtu.be/4e8bjF6MZjQ" target="_blank" rel="noopener noreferrer" className="hover:text-[#ff9a51]">Helium Porosimeter Simulator ↗</a>
-              <span>Academic Sheffield LMS</span>
+              <a href="https://dm-sheffield-iw88.vercel.app/" target="_blank" rel="noopener noreferrer" className="hover:text-[#ff9a51]">DM Sheffield LMS ↗</a>
               <a href="https://keren.chopute.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#ff9a51]">Keren ↗</a>
               <a href="https://leads.chopute.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#ff9a51]">Chopute Leads ↗</a>
             </div>
