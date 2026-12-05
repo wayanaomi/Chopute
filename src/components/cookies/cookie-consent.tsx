@@ -10,8 +10,15 @@ export function CookieConsent() {
   const [consent, setConsent] = useState<Consent | null>(null);
 
   useEffect(() => {
-    const saved = window.localStorage.getItem(CONSENT_KEY) as Consent | null;
-    setConsent(saved);
+    const frame = window.requestAnimationFrame(() => {
+      const saved = window.localStorage.getItem(CONSENT_KEY);
+
+      if (saved === "accepted" || saved === "rejected") {
+        setConsent(saved);
+      }
+    });
+
+    return () => window.cancelAnimationFrame(frame);
   }, []);
 
   const saveConsent = async (value: Consent) => {

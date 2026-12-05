@@ -46,9 +46,9 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 
   return {
-    title: "Chopute Labs — Software, AI & Automation",
+    title: "Chopute | Technology for the Energy Sector",
     description:
-      "We build software, connect systems, automate repetitive work, and put AI to practical use for businesses.",
+      "Chopute builds software, AI, training and ventures for oil and gas, power and energy businesses.",
   };
 }
 

@@ -273,7 +273,7 @@ export function WebsiteServicesPage() {
                 </h2>
 
                 <p className="mt-6 max-w-[520px] text-[16px] leading-[1.8] text-[#5C5C5C]">
-                  You don't have to wait until you have the full amount before
+                  You don&apos;t have to wait until you have the full amount before
                   getting your business online.
                 </p>
 
@@ -337,7 +337,7 @@ export function WebsiteServicesPage() {
 
           <p className="mx-auto mt-6 max-w-[650px] text-[16px] leading-[1.8] text-[#5C5C5C]">
             Start with ₦40,000 and spread the remaining balance across up to
-            5 months. Let's build a professional online home for your
+            5 months. Let&apos;s build a professional online home for your
             business.
           </p>
 

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 
 const products = [
@@ -15,7 +16,7 @@ export function CorporateSiteShell({
     <div className="min-h-screen bg-white text-[#212121]">
       <header className="sticky top-0 z-50 border-b border-[#eeeeee] bg-white/95 backdrop-blur">
         <div className="mx-auto flex min-h-[82px] max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-3 sm:px-8">
-          <a href="/" aria-label="Chopute Labs homepage" className="shrink-0">
+          <Link href="/" aria-label="Chopute Labs homepage" className="shrink-0">
             <Image
               src="/brand/chopute-logo.png"
               alt="Chopute Labs"
@@ -24,13 +25,13 @@ export function CorporateSiteShell({
               priority
               className="h-14 w-auto object-contain"
             />
-          </a>
+          </Link>
 
           <nav aria-label="Main navigation" className="flex flex-wrap items-center gap-1 sm:gap-2">
-            <a className="rounded-full px-3 py-2 text-sm hover:bg-[#fff3ea] hover:text-[#ff6b00]" href="/">Home</a>
-            <a className="rounded-full px-3 py-2 text-sm hover:bg-[#fff3ea] hover:text-[#ff6b00]" href="/about">About</a>
-            <a className="rounded-full px-3 py-2 text-sm hover:bg-[#fff3ea] hover:text-[#ff6b00]" href="/services">Services</a>
-            <a className="rounded-full px-3 py-2 text-sm hover:bg-[#fff3ea] hover:text-[#ff6b00]" href="/blog">Blog</a>
+            <Link className="rounded-full px-3 py-2 text-sm hover:bg-[#fff3ea] hover:text-[#ff6b00]" href="/">Home</Link>
+            <Link className="rounded-full px-3 py-2 text-sm hover:bg-[#fff3ea] hover:text-[#ff6b00]" href="/about">About</Link>
+            <Link className="rounded-full px-3 py-2 text-sm hover:bg-[#fff3ea] hover:text-[#ff6b00]" href="/services">Services</Link>
+            <Link className="rounded-full px-3 py-2 text-sm hover:bg-[#fff3ea] hover:text-[#ff6b00]" href="/blog">Blog</Link>
             <details className="relative">
               <summary className="cursor-pointer list-none rounded-full px-3 py-2 text-sm hover:bg-[#fff3ea] hover:text-[#ff6b00]">
                 Products <span aria-hidden="true">⌄</span>
@@ -50,16 +51,16 @@ export function CorporateSiteShell({
                 ))}
               </div>
             </details>
-            <a className="rounded-full px-3 py-2 text-sm hover:bg-[#fff3ea] hover:text-[#ff6b00]" href="/tours">Tours</a>
-            <a className="rounded-full px-3 py-2 text-sm hover:bg-[#fff3ea] hover:text-[#ff6b00]" href="/contact">Contact</a>
+            <Link className="rounded-full px-3 py-2 text-sm hover:bg-[#fff3ea] hover:text-[#ff6b00]" href="/tours">Tours</Link>
+            <Link className="rounded-full px-3 py-2 text-sm hover:bg-[#fff3ea] hover:text-[#ff6b00]" href="/contact">Contact</Link>
           </nav>
 
-          <a
+          <Link
             href="/contact"
             className="inline-flex h-10 items-center justify-center rounded-full bg-[#ff6b00] px-5 text-sm font-semibold text-white transition hover:bg-[#e85f00]"
           >
             Discuss a project <span className="ml-2" aria-hidden="true">↗</span>
-          </a>
+          </Link>
         </div>
       </header>
 
@@ -68,9 +69,9 @@ export function CorporateSiteShell({
       <footer className="border-t border-[#eeeeee] bg-[#fafafa]">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-2 lg:grid-cols-4">
           <div>
-            <a href="/" className="inline-block">
+            <Link href="/" className="inline-block">
               <Image src="/brand/chopute-logo.png" alt="Chopute Labs" width={240} height={78} className="h-12 w-auto object-contain" />
-            </a>
+            </Link>
             <p className="mt-4 max-w-xs text-sm leading-6 text-[#696969]">
               Build better. Connect smarter. Move forward.
             </p>
@@ -79,10 +80,10 @@ export function CorporateSiteShell({
           <div>
             <h2 className="font-semibold">Explore</h2>
             <div className="mt-4 flex flex-col gap-3 text-sm text-[#696969]">
-              <a href="/about" className="hover:text-[#ff6b00]">About us</a>
-              <a href="/services" className="hover:text-[#ff6b00]">Services</a>
-              <a href="/blog" className="hover:text-[#ff6b00]">Blog & insights</a>
-              <a href="/contact" className="hover:text-[#ff6b00]">Contact us</a>
+              <Link href="/about" className="hover:text-[#ff6b00]">About us</Link>
+              <Link href="/services" className="hover:text-[#ff6b00]">Services</Link>
+              <Link href="/blog" className="hover:text-[#ff6b00]">Blog & insights</Link>
+              <Link href="/contact" className="hover:text-[#ff6b00]">Contact us</Link>
             </div>
           </div>
 

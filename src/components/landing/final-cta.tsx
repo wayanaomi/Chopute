@@ -12,7 +12,7 @@ export function FinalCTASection() {
           </h2>
 
           <p className="mx-auto mt-6 max-w-xl text-base leading-7 text-[#9299a5] sm:text-lg">
-            Every business you'll ever need to pitch is already searchable.
+            Every business you&apos;ll ever need to pitch is already searchable.
             <br className="hidden sm:block" />
             Chopute just hands them to you — instantly, anywhere, for life.
           </p>

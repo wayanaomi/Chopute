@@ -16,7 +16,7 @@ export default function AboutPage() {
         description="We help businesses build, integrate, and deploy software, AI, and automation around real-world needs."
       />
       <CorporateSection title="Our philosophy">
-        <p>The best solution isn't always the most complicated one. We prefer to understand the problem, question the assumptions, find the simplest solution that meets the requirement, build it well, and measure whether it works.</p>
+        <p>The best solution isn&apos;t always the most complicated one. We prefer to understand the problem, question the assumptions, find the simplest solution that meets the requirement, build it well, and measure whether it works.</p>
         <p>We believe good technology should make work clearer, processes more dependable, and opportunities easier to pursue.</p>
       </CorporateSection>
       <CorporateSection title="Our mission">
@@ -27,8 +27,8 @@ export default function AboutPage() {
       </CorporateSection>
       <CorporateSection title="How we work">
         <p><strong className="text-[#212121]">We listen before we build.</strong> We learn about your objectives, users, processes, and constraints.</p>
-        <p><strong className="text-[#212121]">We challenge unnecessary complexity.</strong> If a simpler approach achieves the same outcome, we'll consider it.</p>
-        <p><strong className="text-[#212121]">We communicate clearly.</strong> You should understand what we're building, why it matters, and what happens next.</p>
+        <p><strong className="text-[#212121]">We challenge unnecessary complexity.</strong> If a simpler approach achieves the same outcome, we&apos;ll consider it.</p>
+        <p><strong className="text-[#212121]">We communicate clearly.</strong> You should understand what we&apos;re building, why it matters, and what happens next.</p>
         <p><strong className="text-[#212121]">We think beyond delivery.</strong> Deployment, adoption, maintenance, and future improvements matter as much as the initial build.</p>
       </CorporateSection>
       <CorporateCTA />

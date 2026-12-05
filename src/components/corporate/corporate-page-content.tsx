@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 export function CorporatePageHero({
@@ -39,9 +40,9 @@ export function CorporateCTA() {
   return (
     <section className="mx-auto max-w-7xl px-5 pb-20 sm:px-8">
       <div className="rounded-3xl bg-[#fff3ea] p-8 sm:p-12">
-        <h2 className="max-w-2xl text-3xl font-semibold tracking-tight">You don't need more technology. You need the right solution.</h2>
-        <p className="mt-4 max-w-2xl leading-7 text-[#5c5c5c]">Tell us what your business is trying to achieve, what's getting in the way, or what you want to build next.</p>
-        <a href="/contact" className="mt-7 inline-flex rounded-full bg-[#ff6b00] px-6 py-3 font-semibold text-white hover:bg-[#e85f00]">Let's talk <span className="ml-2" aria-hidden="true">↗</span></a>
+        <h2 className="max-w-2xl text-3xl font-semibold tracking-tight">You don&apos;t need more technology. You need the right solution.</h2>
+        <p className="mt-4 max-w-2xl leading-7 text-[#5c5c5c]">Tell us what your business is trying to achieve, what&apos;s getting in the way, or what you want to build next.</p>
+        <Link href="/contact" className="mt-7 inline-flex rounded-full bg-[#ff6b00] px-6 py-3 font-semibold text-white hover:bg-[#e85f00]">Let&apos;s talk <span className="ml-2" aria-hidden="true">↗</span></Link>
       </div>
     </section>
   );

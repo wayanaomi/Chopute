@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CorporateSiteShell } from "@/components/corporate/corporate-site-shell";
@@ -57,9 +58,9 @@ export default async function BlogArticlePage({
           )}
         </div>
         <div className="mt-14 border-t border-[#eeeeee] pt-7">
-          <a href="/blog" className="font-semibold text-[#ff6b00]">
+          <Link href="/blog" className="font-semibold text-[#ff6b00]">
             ← Back to all insights
-          </a>
+          </Link>
         </div>
       </article>
     </CorporateSiteShell>

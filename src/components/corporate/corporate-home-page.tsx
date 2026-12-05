@@ -1,200 +1,418 @@
+"use client";
+
 import Image from "next/image";
-import { HeroSculpture } from "@/components/corporate/hero-sculpture";
+import Link from "next/link";
+import { useEffect, useState } from "react";
 import { MobileMenu } from "@/components/corporate/mobile-menu";
+
+const slides = [
+  {
+    eyebrow: "Technology for energy",
+    title: "Technology built for the energy sector.",
+    description:
+      "From field operations to the boardroom, we build the software, intelligence and skills that help energy companies work safer, decide faster and grow with confidence.",
+    image:
+      "https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=2200&q=85",
+    position: "center",
+  },
+  {
+    eyebrow: "Engineering meets intelligence",
+    title: "Turning complex energy challenges into practical solutions.",
+    description:
+      "We bring engineering thinking, digital technology and applied innovation together to solve problems across the energy value chain.",
+    image:
+      "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=2200&q=85",
+    position: "center",
+  },
+  {
+    eyebrow: "Built for what comes next",
+    title: "Better decisions. Smarter operations. Stronger capabilities.",
+    description:
+      "We help organisations connect their people, processes and technology to create meaningful progress.",
+    image:
+      "https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=2200&q=85",
+    position: "center",
+  },
+];
 
 const services = [
   {
     number: "01",
-    title: "Custom Software Development",
+    title: "Energy Services",
     description:
-      "Purpose-built software designed around your operations, customers and commercial goals.",
+      "Technology-enabled solutions that support energy operations, engineering workflows, simulation and better asset decisions.",
+    detail: "Explore energy solutions",
   },
   {
     number: "02",
-    title: "AI Agents & Intelligent Automation",
+    title: "Digital Services",
     description:
-      "Put AI to practical work. Automate repetitive tasks and help your team focus on higher-value work.",
+      "Software engineering, data intelligence, artificial intelligence and automation designed around real operational needs.",
+    detail: "Explore digital solutions",
   },
   {
     number: "03",
-    title: "White-Label Software & Development",
+    title: "Learning Services",
     description:
-      "Launch and extend digital products with technology built to fit your brand and business model.",
+      "Technical education, professional development and digital learning platforms that build practical industry capabilities.",
+    detail: "Explore learning solutions",
   },
   {
     number: "04",
-    title: "Marketing Technology",
+    title: "Innovation Services",
     description:
-      "Connect your marketing tools, improve workflows and turn disconnected activities into a more effective system.",
+      "Turning ideas into viable products and ventures through research, technology development and strategic support.",
+    detail: "Explore innovation",
+  },
+];
+
+const audiences = [
+  {
+    number: "01",
+    title: "Oil and Gas Operators",
+    description:
+      "Technology and digital capabilities that support asset understanding, engineering workflows and operational decisions.",
+  },
+  {
+    number: "02",
+    title: "Government Agencies and Regulators",
+    description:
+      "A technology partner for delivering strategic energy and local-capacity goals.",
+  },
+  {
+    number: "03",
+    title: "Startups and Venture Capitalists",
+    description:
+      "Technology development and innovation support to help ideas become useful, scalable ventures.",
+  },
+  {
+    number: "04",
+    title: "Process and Manufacturing Companies",
+    description:
+      "Digital systems and intelligent solutions that help organisations understand and improve their processes.",
   },
   {
     number: "05",
-    title: "IT Consulting & Digital Transformation",
+    title: "Individuals and Corporate Entities",
     description:
-      "Make informed technology decisions and build a practical roadmap for improving how your business operates.",
-  },
-  {
-    number: "06",
-    title: "Software Integration & Systems Automation",
-    description:
-      "Connect the systems you already use and reduce the manual work between them.",
-  },
-  {
-    number: "07",
-    title: "Web Development & Digital Products",
-    description:
-      "Build fast, considered digital experiences that give your business a stronger online presence.",
+      "Learning, technical development and digital solutions for people and organisations.",
   },
 ];
 
 const principles = [
   {
-    title: "Business before technology",
+    number: "01",
+    title: "Operations first",
     description:
-      "We start with the problem, the people and the outcome—not a technology looking for a use.",
+      "We start with processes, people and risks, not technology looking for a use.",
   },
   {
-    title: "Built for real operations",
+    number: "02",
+    title: "Built for the field, not just the demo",
     description:
-      "Our focus is on solutions that work in everyday business, not just impressive demonstrations.",
+      "Our focus is on solutions designed to hold up in real operating conditions.",
   },
   {
-    title: "Flexible by design",
+    number: "03",
+    title: "Context-aware",
     description:
-      "Start with the problem you need to solve today, with room to expand as your business grows.",
+      "We build around regulatory, infrastructure and workforce realities, wherever organisations operate.",
   },
 ];
 
+const products = [
+  {
+    number: "01",
+    category: "Simulation and model evaluation",
+    title: "MISAN",
+    description:
+      "A software simulation and model evaluation platform supporting technical analysis and computational workflows.",
+    href: "https://misan-production.up.railway.app",
+    link: "Explore MISAN",
+    external: true,
+  },
+  {
+    number: "02",
+    category: "Browser-based engineering simulator",
+    title: "Helium Porosimeter Simulator",
+    description:
+      "Explore a browser-based helium porosimeter simulation and see how a porosity test can be carried out digitally.",
+    href: "https://youtu.be/4e8bjF6MZjQ",
+    link: "Watch the simulator",
+    external: true,
+  },
+  {
+    number: "03",
+    category: "Learning management software",
+    title: "Academic Sheffield",
+    description:
+      "A learning management software platform supporting the delivery and management of digital learning experiences.",
+    href: null,
+    link: null,
+    external: false,
+  },
+];
+
+const ecosystem = [
+  "Oil and Gas",
+  "Energy and Power",
+  "Engineering",
+  "Process Industries",
+  "Manufacturing",
+  "Research and Academia",
+  "Government",
+  "Technology Ventures",
+];
+
 export function CorporateHomePage() {
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [motionAllowed, setMotionAllowed] = useState(false);
+  const [initialized, setInitialized] = useState(false);
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      const stored = window.localStorage.getItem("chopute-energy-hero-slide");
+      const previous = stored === null ? -1 : Number(stored);
+      const next = Number.isInteger(previous)
+        ? (previous + 1) % slides.length
+        : 0;
+
+      setActiveSlide(next);
+      setMotionAllowed(
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+      );
+      setInitialized(true);
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
+  useEffect(() => {
+    if (!initialized) return;
+
+    window.localStorage.setItem(
+      "chopute-energy-hero-slide",
+      String(activeSlide),
+    );
+  }, [activeSlide, initialized]);
+
+  useEffect(() => {
+    if (!motionAllowed) return;
+
+    const interval = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % slides.length);
+    }, 7000);
+
+    return () => window.clearInterval(interval);
+  }, [motionAllowed]);
+
+  const slide = slides[activeSlide];
+
   return (
-    <div className="min-h-screen bg-white text-[#212121]">
-      <header className="sticky top-0 z-50 border-b border-[#eeeeee] bg-white/95 backdrop-blur">
-        <div className="mx-auto flex h-[82px] max-w-7xl items-center justify-between px-5 sm:px-8">
-          <a href="/" aria-label="Chopute Labs homepage" className="shrink-0">
+    <div className="min-h-screen bg-white text-[#202020]">
+      <header className="sticky top-0 z-50 border-b border-black/5 bg-white/95 backdrop-blur-xl">
+        <div className="mx-auto flex h-[78px] max-w-[1400px] items-center justify-between px-5 sm:px-8">
+          <Link href="/" aria-label="Chopute homepage" className="shrink-0">
             <Image
               src="/brand/chopute-logo.png"
               alt="Chopute"
-              width={300}
-              height={98}
+              width={260}
+              height={85}
               priority
-              className="h-30 w-auto object-contain"
+              className="h-14 w-auto object-contain"
             />
-          </a>
+          </Link>
 
-        <nav aria-label="Main navigation" className="hidden items-center gap-1 lg:flex">
-            <a href="/" className="rounded-full px-4 py-3 text-sm font-semibold text-[#212121] transition hover:bg-[#fff3ea] hover:text-[#ff6b00]">
-              Home
-            </a>
-            <a href="/about" className="rounded-full px-4 py-3 text-sm font-semibold text-[#212121] transition hover:bg-[#fff3ea] hover:text-[#ff6b00]">
-              About
-            </a>
-            <a href="/services" className="rounded-full px-4 py-3 text-sm font-semibold text-[#212121] transition hover:bg-[#fff3ea] hover:text-[#ff6b00]">
-              Services
-            </a>
-            <a href="/blog" className="rounded-full px-4 py-3 text-sm font-semibold text-[#212121] transition hover:bg-[#fff3ea] hover:text-[#ff6b00]">
-              Blog
-            </a>
-            <a href="#products" className="rounded-full px-4 py-3 text-sm font-semibold text-[#212121] transition hover:bg-[#fff3ea] hover:text-[#ff6b00]">
-              Products
-            </a>
-            <a href="/tours" className="rounded-full px-4 py-3 text-sm font-semibold text-[#212121] transition hover:bg-[#fff3ea] hover:text-[#ff6b00]">
-              Tours
-            </a>
-            <a href="/contact" className="rounded-full px-4 py-3 text-sm font-semibold text-[#212121] transition hover:bg-[#fff3ea] hover:text-[#ff6b00]">
-              Contact
-            </a>
+          <nav
+            aria-label="Main navigation"
+            className="hidden items-center gap-1 lg:flex"
+          >
+            {[
+              ["About", "#about"],
+              ["Services", "#services"],
+              ["Products", "#products"],
+              ["Who we serve", "#who-we-serve"],
+              ["Insights", "/blog"],
+            ].map(([label, href]) => (
+              <Link
+                key={label}
+                href={href}
+                className="rounded-full px-4 py-3 text-sm font-medium text-[#343434] transition hover:bg-[#fff3ea] hover:text-[#e96913]"
+              >
+                {label}
+              </Link>
+            ))}
           </nav>
 
-          <MobileMenu />
-
-          <a
-            href="#contact"
-            className="hidden h-11 items-center justify-center rounded-full bg-[#ff6b00] sm:inline-flex px-5 text-sm font-semibold text-white transition hover:bg-[#e85f00] sm:px-6"
-          >
-            Discuss a project <span className="ml-2" aria-hidden="true">↗</span>
-          </a>
+          <div className="flex items-center gap-3">
+            <MobileMenu />
+            <a
+              href="#contact"
+              className="inline-flex h-11 items-center justify-center rounded-full bg-[#f4771f] px-5 text-sm font-semibold text-white transition hover:bg-[#df6412]"
+            >
+              Contact us <span className="ml-2">↗</span>
+            </a>
+          </div>
         </div>
       </header>
 
       <main>
-        <section className="relative overflow-hidden">
-          <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:py-36">
-            <div>
+        {/* HERO */}
+        <section className="relative isolate min-h-[650px] overflow-hidden bg-[#171b1d] text-white lg:min-h-[730px]">
+          {slides.map((item, index) => (
+            <div
+              key={item.title}
+              aria-hidden="true"
+              className={`absolute inset-0 -z-20 bg-cover bg-center transition-opacity duration-1000 ${
+                activeSlide === index ? "opacity-100" : "opacity-0"
+              }`}
+              style={{
+                backgroundImage: `url("${item.image}")`,
+                backgroundPosition: item.position,
+              }}
+            />
+          ))}
 
-              <h1 className="max-w-3xl text-5xl font-semibold leading-[1.08] tracking-[-0.055em] sm:text-6xl lg:text-7xl">
-                Technology should move your business forward.{" "}
-                <span className="text-[#ff6b00]">Not give you more work.</span>
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#101719]/95 via-[#101719]/75 to-[#101719]/25" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#101719]/70 via-transparent to-black/10" />
+
+          <div className="mx-auto flex min-h-[650px] max-w-[1400px] flex-col justify-center px-5 py-24 sm:px-8 lg:min-h-[730px]">
+            <div className="max-w-4xl">
+              <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-[#ff9a51]">
+                <span className="h-px w-10 bg-[#f4771f]" />
+                {slide.eyebrow}
+              </p>
+
+              <h1
+                key={slide.title}
+                className="mt-8 max-w-4xl text-5xl font-semibold leading-[1.06] tracking-[-0.055em] sm:text-6xl lg:text-[76px]"
+              >
+                {slide.title}
               </h1>
 
-              <p className="mt-7 max-w-2xl text-lg leading-8 text-[#5c5c5c] sm:text-xl sm:leading-9">
-                We build software, connect systems, automate repetitive work,
-                and put AI to practical use helping businesses operate smarter,
-                launch faster, and create new opportunities.
+              <p className="mt-8 max-w-2xl text-base leading-8 text-white/80 sm:text-lg sm:leading-9">
+                {slide.description}
               </p>
 
-              <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-                <a
-                  href="#contact"
-                  className="inline-flex h-14 items-center justify-center rounded-full bg-[#ff6b00] px-7 text-sm font-semibold text-white transition hover:bg-[#e85f00]"
-                >
-                  Tell us what you want to build
-                  <span className="ml-3" aria-hidden="true">↗</span>
-                </a>
+              <div className="mt-10 flex flex-col gap-4 sm:flex-row">
                 <a
                   href="#services"
-                  className="inline-flex h-14 items-center justify-center rounded-full border border-[#dedede] px-7 text-sm font-semibold text-[#212121] transition hover:border-[#ff6b00] hover:text-[#ff6b00]"
+                  className="inline-flex h-14 items-center justify-center rounded-full bg-[#f4771f] px-8 text-sm font-semibold text-white transition hover:bg-[#e96913]"
                 >
-                  Explore our services
+                  Explore our services <span className="ml-3">↗</span>
+                </a>
+                <a
+                  href="#about"
+                  className="inline-flex h-14 items-center justify-center rounded-full border border-white/50 px-8 text-sm font-semibold text-white transition hover:border-white hover:bg-white/10"
+                >
+                  Discover Chopute
                 </a>
               </div>
-
-              <p className="mt-8 text-sm text-[#777777]">
-                Practical technology. Thoughtful execution. Room to grow.
-              </p>
             </div>
 
-            <div className="relative">
-              <HeroSculpture />
+            <div className="mt-16 flex items-center gap-3">
+              {slides.map((item, index) => (
+                <button
+                  key={item.title}
+                  type="button"
+                  aria-label={`Show banner ${index + 1}`}
+                  aria-pressed={activeSlide === index}
+                  onClick={() => setActiveSlide(index)}
+                  className={`h-1.5 rounded-full transition-all ${
+                    activeSlide === index
+                      ? "w-12 bg-[#f4771f]"
+                      : "w-6 bg-white/50 hover:bg-white"
+                  }`}
+                />
+              ))}
+              <span className="ml-3 text-xs tracking-widest text-white/65">
+                0{activeSlide + 1} / 0{slides.length}
+              </span>
+              <button
+                type="button"
+                onClick={() =>
+                  setActiveSlide((current) => (current + 1) % slides.length)
+                }
+                className="ml-3 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/40 text-white transition hover:bg-white/15"
+                aria-label="Next banner"
+              >
+                →
+              </button>
+            </div>
+          </div>
+
+          <div className="absolute bottom-0 right-0 hidden h-2 w-1/3 bg-[#f4771f] lg:block" />
+        </section>
+
+        {/* INTRODUCTION */}
+        <section id="about" className="bg-white">
+          <div className="mx-auto grid max-w-[1300px] gap-12 px-5 py-24 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24 lg:py-32">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#e96913]">
+                About Chopute
+              </p>
+              <h2 className="mt-6 text-4xl font-semibold leading-tight tracking-[-0.045em] sm:text-5xl">
+                Technology that understands the work.
+              </h2>
+            </div>
+            <div>
+              <p className="text-lg leading-9 text-[#5c6265]">
+                Chopute is a technology group building software, AI, training
+                and ventures for oil and gas, power and energy businesses.
+                From field operations to the boardroom, we bring technology
+                closer to the realities of the industries we serve.
+              </p>
+              <a
+                href="/about"
+                className="mt-8 inline-flex items-center gap-3 text-sm font-bold text-[#e96913] hover:text-[#b94d08]"
+              >
+                More about Chopute <span>↗</span>
+              </a>
             </div>
           </div>
         </section>
 
-        <section id="services" className="border-t border-[#eeeeee] bg-[#fafafa]">
-          <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-28">
+        {/* SERVICES */}
+        <section id="services" className="bg-[#f6f6f4]">
+          <div className="mx-auto max-w-[1300px] px-5 py-24 sm:px-8 lg:py-28">
             <div className="max-w-3xl">
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#ff6b00]">
-                What we do
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#e96913]">
+                Our services
               </p>
               <h2 className="mt-5 text-4xl font-semibold tracking-[-0.045em] sm:text-5xl">
-                The right technology for the work that matters.
+                Explore tools and capabilities for moving your business forward.
               </h2>
-              <p className="mt-5 max-w-2xl text-lg leading-8 text-[#666666]">
-                From a single workflow to a complete digital product, we help
-                turn business needs into useful technology.
+              <p className="mt-5 text-base leading-8 text-[#65696a]">
+                Our services cut across technology, energy, learning and
+                innovation. Each is shaped around the work that needs to be done.
               </p>
             </div>
 
-            <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-14 grid gap-5 sm:grid-cols-2">
               {services.map((service) => (
                 <article
                   key={service.number}
-                  className="group rounded-3xl border border-[#e9e9e9] bg-white p-7 transition duration-200 hover:-translate-y-1 hover:border-[#ffb780]"
+                  className="group flex min-h-[270px] flex-col border border-[#e5e4e1] bg-white p-8 transition duration-300 hover:-translate-y-1 hover:border-[#f4771f] sm:p-10"
                 >
-                  <p className="text-sm font-semibold text-[#ff6b00]">
-                    {service.number}
-                  </p>
-                  <h3 className="mt-7 text-xl font-semibold leading-7 tracking-tight">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm font-semibold text-[#e96913]">
+                      {service.number}
+                    </span>
+                    <span className="text-2xl text-[#b6b6b2] transition group-hover:translate-x-1 group-hover:text-[#f4771f]">
+                      ↗
+                    </span>
+                  </div>
+                  <h3 className="mt-9 text-2xl font-semibold tracking-tight">
                     {service.title}
                   </h3>
-                  <p className="mt-4 text-sm leading-7 text-[#666666]">
+                  <p className="mt-4 max-w-xl text-sm leading-7 text-[#666b6c]">
                     {service.description}
                   </p>
                   <a
-                    href="#contact"
-                    className="mt-7 inline-flex items-center text-sm font-semibold text-[#212121] transition group-hover:text-[#ff6b00]"
+                    href="/services"
+                    className="mt-auto inline-flex pt-7 text-sm font-bold text-[#e96913]"
                   >
-                    Discuss this service
-                    <span className="ml-2" aria-hidden="true">↗</span>
+                    {service.detail} <span className="ml-2">→</span>
                   </a>
                 </article>
               ))}
@@ -202,171 +420,255 @@ export function CorporateHomePage() {
           </div>
         </section>
 
-        <section id="about" className="bg-white">
-          <div className="mx-auto grid max-w-7xl gap-12 px-5 py-24 sm:px-8 sm:py-28 lg:grid-cols-2 lg:gap-20">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#ff6b00]">
-                Why Chopute Labs
+        {/* PRODUCTS */}
+        <section id="products" className="bg-[#171c1e] text-white">
+          <div className="mx-auto max-w-[1300px] px-5 py-24 sm:px-8 lg:py-28">
+            <div className="max-w-3xl">
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#ff9a51]">
+                Our flagship products
               </p>
-              <h2 className="mt-5 text-4xl font-semibold leading-tight tracking-[-0.045em] sm:text-5xl">
-                Useful technology starts with understanding the problem.
+              <h2 className="mt-5 text-4xl font-semibold tracking-[-0.045em] sm:text-5xl">
+                Explore our innovative products.
               </h2>
+              <p className="mt-5 text-base leading-8 text-white/65">
+                Purposeful digital platforms and technical tools designed to
+                support learning, analysis and practical problem-solving.
+              </p>
             </div>
 
-            <div>
-              <p className="text-lg leading-8 text-[#5c5c5c]">
-                We make useful technology more accessible by helping businesses
-                build, integrate and deploy software, AI and automation around
-                real-world needs.
+            <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {products.map((product) => (
+                <article
+                  key={product.number}
+                  className="flex min-h-[340px] flex-col border border-white/15 bg-white/[0.04] p-8 transition hover:border-[#f4771f]/80 hover:bg-white/[0.07]"
+                >
+                  <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#ff9a51]">
+                    {product.category}
+                  </p>
+                  <h3 className="mt-8 text-2xl font-semibold">
+                    {product.title}
+                  </h3>
+                  <p className="mt-5 flex-1 text-sm leading-7 text-white/65">
+                    {product.description}
+                  </p>
+                  {product.href && (
+                    <a
+                      href={product.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-8 inline-flex items-center text-sm font-bold text-white transition hover:text-[#ff9a51]"
+                    >
+                      {product.link} <span className="ml-2">↗</span>
+                    </a>
+                  )}
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* WHO WE SERVE */}
+        <section id="who-we-serve" className="bg-white">
+          <div className="mx-auto max-w-[1300px] px-5 py-24 sm:px-8 lg:py-28">
+            <div className="max-w-3xl">
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#e96913]">
+                Who we serve
               </p>
-              <div className="mt-9 divide-y divide-[#eeeeee]">
+              <h2 className="mt-5 text-4xl font-semibold tracking-[-0.045em] sm:text-5xl">
+                Built for the organisations that power economies.
+              </h2>
+              <p className="mt-5 text-base leading-8 text-[#65696a]">
+                Our products and services are tailored to the needs of
+                organisations and people working across different industries.
+              </p>
+            </div>
+
+            <div className="mt-14 grid gap-x-12 md:grid-cols-2 lg:grid-cols-3">
+              {audiences.map((audience) => (
+                <article
+                  key={audience.number}
+                  className="border-t border-[#dededb] py-8"
+                >
+                  <span className="text-xs font-bold tracking-widest text-[#e96913]">
+                    {audience.number}
+                  </span>
+                  <h3 className="mt-5 text-xl font-semibold">
+                    {audience.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-7 text-[#666b6c]">
+                    {audience.description}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* INDUSTRY ECOSYSTEM */}
+        <section className="overflow-hidden border-y border-[#e9e8e5] bg-[#f7f6f3] py-16">
+          <div className="mx-auto max-w-[1300px] px-5 sm:px-8">
+            <p className="text-center text-xs font-bold uppercase tracking-[0.22em] text-[#777b7b]">
+              Across the energy ecosystem
+            </p>
+            <div className="relative mt-10 overflow-hidden">
+              <div className="flex w-max animate-[marquee_32s_linear_infinite] items-center gap-5 hover:[animation-play-state:paused]">
+                {[...ecosystem, ...ecosystem].map((item, index) => (
+                  <span
+                    key={`${item}-${index}`}
+                    className="inline-flex items-center gap-5 whitespace-nowrap border border-[#deddd9] bg-white px-7 py-4 text-sm font-semibold text-[#454a4b]"
+                  >
+                    {item}
+                    <span className="h-2 w-2 rounded-full bg-[#f4771f]" />
+                  </span>
+                ))}
+              </div>
+            </div>
+            <p className="mt-6 text-center text-xs text-[#858887]">
+              Working across industries, disciplines and technical communities.
+            </p>
+          </div>
+        </section>
+
+        {/* WHY CHOPUTE */}
+        <section className="bg-white">
+          <div className="mx-auto max-w-[1300px] px-5 py-24 sm:px-8 lg:py-28">
+            <div className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#e96913]">
+                  Why Chopute
+                </p>
+                <h2 className="mt-5 text-4xl font-semibold leading-tight tracking-[-0.045em] sm:text-5xl">
+                  Technology that understands the realities of your industry.
+                </h2>
+                <p className="mt-6 text-base leading-8 text-[#65696a]">
+                  We believe useful technology starts with understanding the
+                  environment in which it must work.
+                </p>
+              </div>
+
+              <div className="divide-y divide-[#e8e8e5] border-y border-[#e8e8e5]">
                 {principles.map((principle) => (
-                  <div key={principle.title} className="py-6 first:pt-0">
-                    <h3 className="text-lg font-semibold">{principle.title}</h3>
-                    <p className="mt-2 text-sm leading-7 text-[#666666]">
-                      {principle.description}
-                    </p>
-                  </div>
+                  <article
+                    key={principle.number}
+                    className="grid gap-4 py-8 sm:grid-cols-[70px_1fr]"
+                  >
+                    <span className="text-sm font-bold text-[#e96913]">
+                      {principle.number}
+                    </span>
+                    <div>
+                      <h3 className="text-xl font-semibold">
+                        {principle.title}
+                      </h3>
+                      <p className="mt-3 text-sm leading-7 text-[#65696a]">
+                        {principle.description}
+                      </p>
+                    </div>
+                  </article>
                 ))}
               </div>
             </div>
           </div>
         </section>
 
-        <section id="products" className="border-y border-[#eeeeee] bg-[#fafafa]">
-          <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-28">
+        {/* CONTACT */}
+        <section id="contact" className="bg-[#f4771f] text-white">
+          <div className="mx-auto flex max-w-[1300px] flex-col gap-10 px-5 py-20 sm:px-8 lg:flex-row lg:items-end lg:justify-between lg:py-24">
             <div className="max-w-3xl">
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#ff6b00]">
-                Products & digital ventures
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-white/75">
+                Start a conversation
               </p>
-              <h2 className="mt-5 text-4xl font-semibold tracking-[-0.045em] sm:text-5xl">
-                More than projects. Technology with room to grow.
+              <h2 className="mt-5 text-4xl font-semibold leading-tight tracking-[-0.045em] sm:text-6xl">
+                Co-create, innovate and move the energy sector forward.
               </h2>
-              <p className="mt-5 text-lg leading-8 text-[#666666]">
-                Explore the digital products we are building to solve practical
-                problems for businesses and people.
+              <p className="mt-6 max-w-2xl text-base leading-8 text-white/85">
+                Tell us about your organisation, your technical challenge or
+                the opportunity you want to explore. Let&apos;s work out what is possible.
               </p>
             </div>
-
-            <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              <article className="flex flex-col rounded-3xl border border-[#e9e9e9] bg-white p-7 transition duration-200 hover:-translate-y-1 hover:border-[#ffb780]">
-                <p className="text-sm font-semibold text-[#ff6b00]">01 / Opportunities</p>
-                <h3 className="mt-5 text-2xl font-semibold">Keren</h3>
-                <p className="mt-3 flex-1 text-sm leading-7 text-[#666666]">
-                  Discover and pursue opportunities through a focused digital platform.
-                </p>
-                <a
-                  href="https://keren.chopute.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-7 inline-flex items-center font-semibold text-[#212121] hover:text-[#ff6b00]"
-                >
-                  Explore Keren <span className="ml-2" aria-hidden="true">↗</span>
-                </a>
-              </article>
-
-              <article className="flex flex-col rounded-3xl border border-[#e9e9e9] bg-white p-7 transition duration-200 hover:-translate-y-1 hover:border-[#ffb780]">
-                <p className="text-sm font-semibold text-[#ff6b00]">02 / Lead generation</p>
-                <h3 className="mt-5 text-2xl font-semibold">Chopute Leads</h3>
-                <p className="mt-3 flex-1 text-sm leading-7 text-[#666666]">
-                  Find businesses, organise prospects and build a more structured sales pipeline.
-                </p>
-                <a
-                  href="https://leads.chopute.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-7 inline-flex items-center font-semibold text-[#212121] hover:text-[#ff6b00]"
-                >
-                  Explore Chopute Leads <span className="ml-2" aria-hidden="true">↗</span>
-                </a>
-              </article>
-
-              <article className="flex flex-col rounded-3xl border border-[#e9e9e9] bg-white p-7 transition duration-200 hover:-translate-y-1 hover:border-[#ffb780]">
-                <p className="text-sm font-semibold text-[#ff6b00]">03 / Learning</p>
-                <h3 className="mt-5 text-2xl font-semibold">Chopute Academy</h3>
-                <p className="mt-3 flex-1 text-sm leading-7 text-[#666666]">
-                  Learning and capability development for people building their future.
-                </p>
-                <p className="mt-7 text-sm text-[#777777]">
-                  Academy website address to be confirmed.
-                </p>
-              </article>
-            </div>
-
-            <div className="mt-10 rounded-3xl bg-[#fff3ea] p-7 sm:flex sm:items-center sm:justify-between sm:gap-8">
-              <div>
-                <h3 className="text-xl font-semibold">Have an idea for a digital product?</h3>
-                <p className="mt-2 text-sm leading-7 text-[#666666]">
-                  Let's discuss the problem, the users and what a practical solution could look like.
-                </p>
-              </div>
+            <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">
               <a
-                href="#contact"
-                className="mt-5 inline-flex h-12 shrink-0 items-center justify-center rounded-full bg-[#ff6b00] px-6 text-sm font-semibold text-white transition hover:bg-[#e85f00] sm:mt-0"
+                href="mailto:Projects@chopute.com?subject=Chopute%20Energy%20Sector%20Enquiry"
+                className="inline-flex h-14 items-center justify-center rounded-full bg-white px-7 text-sm font-bold text-[#252525] transition hover:bg-[#202020] hover:text-white"
               >
-                Discuss an idea <span className="ml-2" aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <section id="contact" className="bg-white">
-          <div className="mx-auto max-w-5xl px-5 py-24 text-center sm:px-8 sm:py-32">
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#ff6b00]">
-              Let’s build something useful
-            </p>
-            <h2 className="mx-auto mt-5 max-w-3xl text-4xl font-semibold tracking-[-0.05em] sm:text-6xl">
-              Have a business problem worth solving?
-            </h2>
-            <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-[#666666]">
-              Tell us what you are trying to achieve. We’ll explore the
-              challenge with you and discuss a practical way forward.
-            </p>
-            <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <a
-                href="mailto:Projects@chopute.com?subject=Discuss%20a%20project"
-                className="inline-flex h-14 items-center justify-center rounded-full bg-[#ff6b00] px-8 text-sm font-semibold text-white transition hover:bg-[#e85f00]"
-              >
-                Let’s discuss your project <span className="ml-2" aria-hidden="true">↗</span>
+                Contact Chopute <span className="ml-3">↗</span>
               </a>
               <a
                 href="https://wa.me/2348075608147"
-                className="inline-flex h-14 items-center justify-center rounded-full border border-[#dedede] px-8 text-sm font-semibold transition hover:border-[#ff6b00] hover:text-[#ff6b00]"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-14 items-center justify-center rounded-full border border-white/60 px-7 text-sm font-semibold text-white transition hover:bg-white/10"
               >
                 Chat on WhatsApp
               </a>
             </div>
-            <p className="mt-6 text-sm text-[#777777]">
-              Or email{" "}
-              <a
-                className="font-medium text-[#212121] underline decoration-[#ffb780] underline-offset-4"
-                href="mailto:Projects@chopute.com"
-              >
-                Projects@chopute.com
-              </a>
-            </p>
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-[#eeeeee] bg-white">
-        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-8 text-sm text-[#777777] sm:px-8 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-center gap-3">
-            <Image
-              src="/brand/chopute-logo.png"
-              alt="Chopute"
-              width={270}
-              height={82}
-              className="h-20 w-auto object-contain"
-            />
-            <span>Software & Technology</span>
+      {/* FOOTER */}
+      <footer className="bg-[#151a1c] text-white">
+        <div className="mx-auto grid max-w-[1300px] gap-12 px-5 py-16 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_0.8fr_1fr]">
+          <div>
+            <Link href="/" aria-label="Chopute homepage" className="inline-block">
+              <Image
+                src="/brand/chopute-logo.png"
+                alt="Chopute"
+                width={240}
+                height={78}
+                className="h-14 w-auto object-contain brightness-0 invert"
+              />
+            </Link>
+            <p className="mt-6 max-w-xs text-sm leading-7 text-white/55">
+              Technology for the energy sector. Software, intelligence,
+              learning and innovation built around real industry needs.
+            </p>
           </div>
-          <div className="flex flex-wrap gap-x-6 gap-y-3">
-            <a href="#services" className="hover:text-[#ff6b00]">Services</a>
-            <a href="#about" className="hover:text-[#ff6b00]">About</a>
-            <a href="mailto:Projects@chopute.com" className="hover:text-[#ff6b00]">Contact</a>
-            <span>© {new Date().getFullYear()} Chopute Labs</span>
+
+          <div>
+            <h2 className="text-sm font-semibold">Explore</h2>
+            <div className="mt-6 flex flex-col gap-4 text-sm text-white/60">
+              <Link href="/about" className="hover:text-[#ff9a51]">About us</Link>
+              <a href="#services" className="hover:text-[#ff9a51]">Services</a>
+              <a href="#who-we-serve" className="hover:text-[#ff9a51]">Who we serve</a>
+              <Link href="/blog" className="hover:text-[#ff9a51]">Insights</Link>
+              <Link href="/contact" className="hover:text-[#ff9a51]">Contact</Link>
+            </div>
           </div>
+
+          <div>
+            <h2 className="text-sm font-semibold">Our platforms</h2>
+            <div className="mt-6 flex flex-col gap-4 text-sm text-white/60">
+              <a href="https://misan-production.up.railway.app" target="_blank" rel="noopener noreferrer" className="hover:text-[#ff9a51]">MISAN ↗</a>
+              <a href="https://youtu.be/4e8bjF6MZjQ" target="_blank" rel="noopener noreferrer" className="hover:text-[#ff9a51]">Helium Porosimeter Simulator ↗</a>
+              <span>Academic Sheffield LMS</span>
+              <a href="https://keren.chopute.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#ff9a51]">Keren ↗</a>
+              <a href="https://leads.chopute.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#ff9a51]">Chopute Leads ↗</a>
+            </div>
+          </div>
+
+          <div>
+            <h2 className="text-sm font-semibold">Get in touch</h2>
+            <p className="mt-6 text-sm leading-7 text-white/55">
+              Have a project, technical challenge or collaboration in mind?
+              We&apos;d like to hear from you.
+            </p>
+            <a
+              href="mailto:Projects@chopute.com"
+              className="mt-5 inline-block text-sm font-semibold text-[#ff9a51] hover:text-white"
+            >
+              Projects@chopute.com
+            </a>
+            <a
+              href="https://wa.me/2348075608147"
+              className="mt-3 block text-sm text-white/60 hover:text-white"
+            >
+              WhatsApp ↗
+            </a>
+          </div>
+        </div>
+
+        <div className="border-t border-white/10 px-5 py-6 text-center text-xs text-white/45">
+          © {new Date().getFullYear()} Chopute. All rights reserved.
         </div>
       </footer>
     </div>

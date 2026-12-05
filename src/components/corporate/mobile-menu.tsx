@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useState } from "react";
 
 const links = [
@@ -68,13 +70,13 @@ export function MobileMenu() {
             ))}
           </nav>
 
-          <a
+          <Link
             href="/#contact"
             onClick={() => setOpen(false)}
             className="mt-3 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#ff6b00] px-5 text-sm font-semibold text-white transition hover:bg-[#e85f00]"
           >
             Discuss a project <span className="ml-2" aria-hidden="true">↗</span>
-          </a>
+          </Link>
         </div>
       )}
     </div>

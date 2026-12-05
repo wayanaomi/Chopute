@@ -29,7 +29,7 @@ export default function ContactPage() {
         </div>
         <div className="rounded-3xl border border-[#eeeeee] p-7 sm:p-9">
           <h2 className="text-2xl font-semibold">Start a conversation</h2>
-          <p className="mt-4 leading-7 text-[#5c5c5c]">Tell us a little about your idea, current challenge, or desired outcome. We'll review your enquiry and determine the appropriate next step.</p>
+          <p className="mt-4 leading-7 text-[#5c5c5c]">Tell us a little about your idea, current challenge, or desired outcome. We&apos;ll review your enquiry and determine the appropriate next step.</p>
           <a className="mt-7 inline-flex rounded-full bg-[#ff6b00] px-6 py-3 font-semibold text-white hover:bg-[#e85f00]" href="mailto:Projects@chopute.com?subject=Chopute%20Labs%20project%20enquiry">Email Projects@chopute.com ↗</a>
           <p className="mt-6 text-sm text-[#696969]">Prefer WhatsApp?</p>
           <a href="https://wa.me/2348075608147" target="_blank" rel="noopener noreferrer" className="mt-2 inline-block font-semibold text-[#ff6b00]">Message Chopute Labs ↗</a>

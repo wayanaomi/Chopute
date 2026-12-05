@@ -154,8 +154,8 @@ export default function PricingPage() {
 
           <p className="mt-6 text-[16px] leading-7 text-[#697386]">
             Chopute has returned real, usable results in every city and
-            country we've tested — all 195 of them. If your very first
-            search comes back empty for any reason, contact us and we'll
+            country we&apos;ve tested — all 195 of them. If your very first
+            search comes back empty for any reason, contact us and we&apos;ll
             fix it immediately, no questions asked.
           </p>
         </div>

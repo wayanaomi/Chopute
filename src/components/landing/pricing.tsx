@@ -22,7 +22,7 @@ export function PricingSection() {
           </h2>
 
           <p className="mt-5 text-base text-foreground-muted">
-            Here's the entire deal, laid out plainly:
+            Here&apos;s the entire deal, laid out plainly:
           </p>
         </div>
 
@@ -51,7 +51,7 @@ export function PricingSection() {
             <p className="mt-10 max-w-2xl text-base leading-6 text-foreground-muted">
               Most tools in this category lock you into a recurring bill —
               $97/month and up is normal for unlimited search access elsewhere.
-              Chopute doesn't. You pay once, and the meter never starts.
+              Chopute doesn&apos;t. You pay once, and the meter never starts.
             </p>
           </div>
 

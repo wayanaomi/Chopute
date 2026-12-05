@@ -25,8 +25,8 @@ export function GuaranteeSection() {
 
             <p className="mt-5 text-base leading-6 text-[#9ca3af]">
               Chopute has returned real, usable results in every city and
-              country we've tested — all 195 of them. If your very first
-              search comes back empty for any reason, contact us and we'll
+              country we&apos;ve tested — all 195 of them. If your very first
+              search comes back empty for any reason, contact us and we&apos;ll
               fix it immediately, no questions asked.
             </p>
           </div>
