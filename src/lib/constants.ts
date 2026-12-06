@@ -3,7 +3,6 @@
  */
 
 export const APP_NAME = "Chopute";
-export const APP_TAGLINE = "Automatic leads. Real growth.";
 
 export const APP_URL =
   process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") || "http://localhost:3000";

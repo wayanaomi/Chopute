@@ -269,7 +269,7 @@ export function CorporateHomePage() {
         <div className="mx-auto flex h-[88px] max-w-[1400px] items-center justify-between px-5 sm:px-8">
           <Link href="/" aria-label="Chopute homepage" className="shrink-0">
             <Image
-              src="/brand/chopute-logo-cropped.png"
+              src="/brand/chopute-wordmark-transparent-v2.png"
               alt="Chopute"
               width={260}
               height={85}
@@ -793,13 +793,17 @@ export function CorporateHomePage() {
       <footer className="bg-[#151a1c] text-white">
         <div className="mx-auto grid max-w-[1300px] gap-12 px-5 py-16 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_0.8fr_1fr]">
           <div>
-            <Link href="/" aria-label="Chopute homepage" className="inline-block">
+            <Link
+              href="/"
+              aria-label="Chopute homepage"
+              className="inline-flex items-center"
+            >
               <Image
-                src="/brand/chopute-logo-cropped.png"
+                src="/brand/chopute-wordmark-transparent-v2.png"
                 alt="Chopute"
-                width={240}
-                height={78}
-                className="h-14 w-auto object-contain brightness-0 invert"
+                width={300}
+                height={85}
+                className="h-12 w-auto object-contain"
               />
             </Link>
             <p className="mt-6 max-w-xs text-sm leading-7 text-white/55">

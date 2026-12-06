@@ -29,7 +29,7 @@ export function CorporateSiteShell({
         <div className="mx-auto flex min-h-[92px] max-w-7xl items-center justify-between gap-5 px-5 py-3 sm:px-8">
           <Link href="/" aria-label="Chopute Labs homepage" className="shrink-0">
             <Image
-              src="/brand/chopute-logo-cropped.png"
+              src="/brand/chopute-wordmark-transparent-v2.png"
               alt="Chopute Labs"
               width={300}
               height={98}
@@ -69,7 +69,7 @@ export function CorporateSiteShell({
           <div>
             <Link href="/" className="inline-block">
               <Image
-                src="/brand/chopute-logo-cropped.png"
+                src="/brand/chopute-wordmark-transparent-v2.png"
                 alt="Chopute Labs"
                 width={240}
                 height={78}
