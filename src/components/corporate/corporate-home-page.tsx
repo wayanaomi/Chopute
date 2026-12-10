@@ -862,8 +862,22 @@ export function CorporateHomePage() {
             <div className="mt-6 flex flex-col gap-4 text-sm text-white/60">
               <a href="https://misan-production.up.railway.app" target="_blank" rel="noopener noreferrer" className="hover:text-[#ff9a51]">MISAN ↗</a>
               <a href="https://youtu.be/4e8bjF6MZjQ" target="_blank" rel="noopener noreferrer" className="hover:text-[#ff9a51]">Helium Porosimeter Simulator ↗</a>
-              <span>BasiraWay</span>
-              <span>SolarDiag</span>
+              <a
+                href="https://basiraway.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#ff9a51] transition-colors"
+              >
+                BasiraWay ↗
+              </a>
+              <a
+                href="https://solardiag-one.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#ff9a51] transition-colors"
+              >
+                SolarDiag ↗
+              </a>
               <a href="https://keren.chopute.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#ff9a51]">Keren ↗</a>
               <a href="https://leads.chopute.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#ff9a51]">Chopute Leads ↗</a>
             </div>
