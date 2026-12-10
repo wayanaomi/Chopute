@@ -102,7 +102,7 @@ export function CorporateSiteShell({
                 href="https://basiraway.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#e96913]"
+                className="cursor-pointer underline underline-offset-4 hover:text-[#e96913] transition-colors"
               >
                 BasiraWay ↗
               </a>
@@ -110,7 +110,7 @@ export function CorporateSiteShell({
                 href="https://solardiag-one.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#e96913]"
+                className="cursor-pointer underline underline-offset-4 hover:text-[#e96913] transition-colors"
               >
                 SolarDiag ↗
               </a>
