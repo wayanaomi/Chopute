@@ -23,11 +23,25 @@ const products = [
     action: "Watch the simulator",
   },
   {
-    category: "Learning management software",
-    name: "DM Sheffield",
-    description: "A learning management software platform supporting the delivery and management of digital learning experiences.",
-    href: "https://dm-sheffield-iw88.vercel.app/",
-    action: "Visit DM Sheffield",
+    category: "Learning and exam preparation",
+    name: "BasiraWay",
+    description: "A gamified learning platform designed to support structured exam preparation and interactive learning.",
+    href: "https://basiraway.com",
+    action: "Explore BasiraWay",
+  },
+  {
+    category: "Solar PV diagnostics and decision support",
+    name: "SolarDiag",
+    description: "An explainable, Prolog-based expert system for industrial solar photovoltaic inverter fault diagnosis and corrective-maintenance planning. It is an advisory tool, and qualified personnel must verify all findings before acting.",
+    href: "https://solardiag-one.vercel.app/",
+    action: "Explore SolarDiag",
+  },
+  {
+    category: "Business lead generation",
+    name: "Chopute Leads",
+    description: "A business lead-generation platform.",
+    href: "https://leads.chopute.com",
+    action: "Explore Chopute Leads",
   },
 ];
 
@@ -46,9 +60,11 @@ export default function ProductsPage() {
             <p className="mt-7 text-xs font-bold uppercase tracking-wider text-[#777]">{product.category}</p>
             <h2 className="mt-3 text-2xl font-semibold">{product.name}</h2>
             <p className="mt-4 flex-1 text-sm leading-7 text-[#65696a]">{product.description}</p>
-            <a href={product.href} target="_blank" rel="noopener noreferrer" className="mt-7 text-sm font-bold text-[#e96913]">
-              {product.action} ↗
-            </a>
+            {product.href && product.action && (
+              <a href={product.href} target="_blank" rel="noopener noreferrer" className="mt-7 text-sm font-bold text-[#e96913]">
+                {product.action} ↗
+              </a>
+            )}
           </article>
         ))}
       </section>

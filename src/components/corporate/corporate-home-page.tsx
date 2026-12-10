@@ -154,13 +154,33 @@ const products = [
     external: true,
   },
   {
-    category: "Learning management software",
+    category: "Learning and exam preparation",
     number: "03",
-    title: "DM Sheffield",
+    title: "BasiraWay",
     description:
-      "A learning management software platform supporting the delivery and management of digital learning experiences.",
-    href: "https://dm-sheffield-iw88.vercel.app/",
-    link: "Visit DM Sheffield",
+      "A gamified learning platform designed to support structured exam preparation and interactive learning.",
+    href: "https://basiraway.com",
+    link: "Explore BasiraWay",
+    external: true,
+  },
+  {
+    category: "Solar PV diagnostics and decision support",
+    number: "04",
+    title: "SolarDiag",
+    description:
+      "An explainable, Prolog-based expert system for industrial solar PV inverter fault diagnosis and corrective-maintenance planning. It is an advisory tool; qualified personnel must verify its findings.",
+    href: "https://solardiag-one.vercel.app/",
+    link: "Explore SolarDiag",
+    external: true,
+  },
+  {
+    category: "Business lead generation",
+    number: "05",
+    title: "Chopute Leads",
+    description:
+      "A business lead-generation platform.",
+    href: "https://leads.chopute.com",
+    link: "Explore Chopute Leads",
     external: true,
   },
 ];
@@ -172,9 +192,14 @@ const heroShowcaseProducts = [
     logo: "/brand/products/misan.png",
   },
   {
-    category: "Process safety and P&ID training",
-    title: "DM Sheffield",
-    logo: "/brand/products/dm-sheffield.png",
+    category: "Learning and exam preparation",
+    title: "BasiraWay",
+    logo: "/brand/products/basiraway.svg",
+  },
+  {
+    category: "Solar PV fault diagnosis",
+    title: "SolarDiag",
+    logo: "/brand/products/solardiag.svg",
   },
   {
     category: "AI opportunity intelligence",
@@ -346,7 +371,7 @@ export function CorporateHomePage() {
                     {slide.description}
                   </p>
                   <p className="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-white/50">
-                    Four platforms. One ecosystem.
+                    Five projects. One ecosystem.
                   </p>
                 </div>
 
@@ -360,13 +385,22 @@ export function CorporateHomePage() {
                       className={`hero-product-card hero-product-card-${index + 1}`}
                     >
                       <div className="hero-product-logo-wrap">
-                        <Image
-                          src={product.logo}
-                          alt={`${product.title} logo`}
-                          width={64}
-                          height={64}
-                          className="hero-product-logo"
-                        />
+                        {product.logo ? (
+                          <Image
+                            src={product.logo}
+                            alt={`${product.title} logo`}
+                            width={64}
+                            height={64}
+                            className="hero-product-logo"
+                          />
+                        ) : (
+                          <span
+                            className="text-xs font-bold tracking-tight text-white"
+                            aria-label={`${product.title} project`}
+                          >
+                            SD
+                          </span>
+                        )}
                       </div>
                       <div className="hero-product-copy">
 
@@ -828,7 +862,8 @@ export function CorporateHomePage() {
             <div className="mt-6 flex flex-col gap-4 text-sm text-white/60">
               <a href="https://misan-production.up.railway.app" target="_blank" rel="noopener noreferrer" className="hover:text-[#ff9a51]">MISAN ↗</a>
               <a href="https://youtu.be/4e8bjF6MZjQ" target="_blank" rel="noopener noreferrer" className="hover:text-[#ff9a51]">Helium Porosimeter Simulator ↗</a>
-              <a href="https://dm-sheffield-iw88.vercel.app/" target="_blank" rel="noopener noreferrer" className="hover:text-[#ff9a51]">DM Sheffield LMS ↗</a>
+              <span>BasiraWay</span>
+              <span>SolarDiag</span>
               <a href="https://keren.chopute.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#ff9a51]">Keren ↗</a>
               <a href="https://leads.chopute.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#ff9a51]">Chopute Leads ↗</a>
             </div>

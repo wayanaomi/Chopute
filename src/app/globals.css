@@ -991,3 +991,22 @@ body {
 .hero-product-logo {
   filter: drop-shadow(0 2px 5px rgb(255 255 255 / 25%));
 }
+
+
+/* Fifth project card: Chopute Leads */
+.hero-product-card-5 {
+  top: 38%;
+  left: 34%;
+  width: 32%;
+  z-index: 6;
+  transform: rotate(-1deg);
+  animation-delay: 0.9s;
+}
+
+@media (max-width: 640px) {
+  .hero-product-card-5 {
+    top: 42%;
+    left: 29%;
+    width: 42%;
+  }
+}

@@ -98,7 +98,22 @@ export function CorporateSiteShell({
             <div className="mt-4 flex flex-col gap-3 text-sm text-[#696969]">
               <a href="https://misan-production.up.railway.app" target="_blank" rel="noopener noreferrer" className="hover:text-[#e96913]">MISAN ↗</a>
               <a href="https://youtu.be/4e8bjF6MZjQ" target="_blank" rel="noopener noreferrer" className="hover:text-[#e96913]">Helium Porosimeter Simulator ↗</a>
-              <a href="https://dm-sheffield-iw88.vercel.app/" target="_blank" rel="noopener noreferrer" className="hover:text-[#e96913]">DM Sheffield LMS ↗</a>
+              <a
+                href="https://basiraway.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#e96913]"
+              >
+                BasiraWay ↗
+              </a>
+              <a
+                href="https://solardiag-one.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#e96913]"
+              >
+                SolarDiag ↗
+              </a>
               {platforms.map((platform) => (
                 <a key={platform.name} href={platform.href} target="_blank" rel="noopener noreferrer" className="hover:text-[#e96913]">
                   {platform.name} ↗
